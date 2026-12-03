@@ -1,0 +1,120 @@
+<!-- Main HTML document: defines the structure and content of the CampusConnect interface. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Page metadata, title, fonts, and stylesheet links belong in the head. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusConnect helps schools organize shared resources and reservation requests.">
+  <title>CampusConnect | Resource Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Everything visible in the browser is contained inside the body. -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <!-- Sidebar: brand, page navigation, and pending-request indicator. -->
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="CampusConnect home">
+        <span class="brand-mark">C</span><span>Campus<span class="brand-light">Connect</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-item" data-page="resources"><span class="nav-icon">▤</span> Resource inventory</button>
+        <button class="nav-item" data-page="requests"><span class="nav-icon">↗</span> Requests <span class="nav-count" id="nav-pending">0</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Keep shared resources organized and accessible.</p></div>
+        <div class="profile"><div class="avatar">AD</div><div><strong>Workspace Admin</strong><span>Demo account</span></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <!-- Main content area: the page panels shown when a navigation item is selected. -->
+  <main class="main-area" id="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-current">Overview</strong></div>
+        <div class="top-actions"><span class="live-dot"></span><span class="sync-label">Workspace synced</span><button class="icon-button" id="refresh-btn" aria-label="Refresh data" title="Refresh">↻</button><div class="top-avatar">AD</div></div>
+      </header>
+
+      <section class="page active-page" id="page-dashboard">
+        <div class="page-heading">
+          <div><p class="eyebrow">WEDNESDAY, YOUR WORKSPACE AT A GLANCE</p><h1>Good afternoon.</h1><p class="subheading">Here's what's happening across your shared resources.</p></div>
+          <button class="primary-button" data-action="new-request">＋ New request</button>
+        </div>
+        <div class="stats-grid" id="stats-grid" aria-live="polite">
+          <article class="stat-card"><div class="stat-top"><span>Resource types</span><span class="stat-icon purple">▤</span></div><strong id="stat-types">—</strong><small>Different items managed</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Total units</span><span class="stat-icon blue">▦</span></div><strong id="stat-units">—</strong><small>Across all categories</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Available now</span><span class="stat-icon green">✓</span></div><strong id="stat-available">—</strong><small>Units ready to reserve</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Awaiting review</span><span class="stat-icon orange">◷</span></div><strong id="stat-pending">—</strong><small>Requests need attention</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel inventory-panel">
+            <div class="panel-heading"><div><h2>Resource availability</h2><p>Quick look at your shared inventory</p></div><button class="text-button" data-page="resources">View inventory ↗</button></div>
+            <div class="resource-preview" id="resource-preview"></div>
+          </section>
+          <section class="panel activity-panel">
+            <div class="panel-heading"><div><h2>Recent requests</h2><p>Latest reservation activity</p></div><button class="text-button" data-page="requests">View all ↗</button></div>
+            <div id="recent-requests" class="recent-list"></div>
+          </section>
+        </div>
+        <section class="insight-banner"><div class="insight-symbol">✧</div><div><strong>Make every resource count.</strong><p>Keep inventory up to date so your school community can find and request what they need.</p></div><button class="secondary-button" data-page="resources">Manage inventory</button></section>
+      </section>
+
+      <section class="page" id="page-resources">
+        <div class="page-heading"><div><p class="eyebrow">SHARED ASSETS</p><h1>Resource inventory</h1><p class="subheading">Find, review, and manage the resources your school shares.</p></div><button class="primary-button" id="add-resource-btn">＋ Add resource</button></div>
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="resource-search" type="search" placeholder="Search resources..." aria-label="Search resources"></label><select id="category-filter" aria-label="Filter by category"><option>All</option><option>Technology</option><option>Classroom Supplies</option><option>Facilities</option><option>Audio &amp; Visual</option></select><span class="result-count" id="resource-count"></span></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>RESOURCE</th><th>CATEGORY</th><th>LOCATION</th><th>AVAILABILITY</th><th>CONDITION</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="resource-table"></tbody></table></div><div class="empty-state hidden" id="resource-empty">No resources match your search. Try another keyword or category.</div></div>
+      </section>
+
+      <section class="page" id="page-requests">
+        <div class="page-heading"><div><p class="eyebrow">RESERVATION CENTER</p><h1>Request management</h1><p class="subheading">Review requests and keep reservations moving.</p></div><button class="primary-button" data-action="new-request">＋ New request</button></div>
+        <div class="request-summary"><div><span class="summary-dot pending-dot"></span><span>Pending</span><strong id="request-pending">0</strong></div><div><span class="summary-dot approved-dot"></span><span>Approved</span><strong id="request-approved">0</strong></div><div><span class="summary-dot rejected-dot"></span><span>Rejected</span><strong id="request-rejected">0</strong></div></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>REQUESTER</th><th>RESOURCE</th><th>DATES</th><th>QUANTITY</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="request-table"></tbody></table></div><div class="empty-state hidden" id="request-empty">No requests yet. Submit a request to see it here.</div></div>
+      </section>
+
+      <footer class="footer"><span>© 2026 CampusConnect</span><span>Designed for a more connected campus <span class="footer-heart">✦</span></span></footer>
+    </main>
+  </div>
+
+  <dialog class="modal"
+      
+  id="resource-modal">
+    <form id="resource-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">INVENTORY</p><h2 id="resource-modal-title">Add a resource</h2></div><button type="button" class="close-button" data-close="resource-modal" aria-label="Close">×</button></div>
+      <input type="hidden" id="resource-id">
+      <label>Resource name<input id="resource-name" required maxlength="80" placeholder="e.g. Laptop cart B"></label>
+      <div class="form-row"><label>Category<select id="resource-category" required><option>Technology</option><option>Classroom Supplies</option><option>Facilities</option><option>Audio &amp; Visual</option><option>Other</option></select></label><label>Location<input id="resource-location" required placeholder="e.g. Library"></label></div>
+      <div class="form-row"><label>Total units<input id="resource-quantity" type="number" min="1" max="999" value="1" required></label><label>Available units<input id="resource-available" type="number" min="0" max="999" value="1" required></label></div>
+      <label>Condition<select id="resource-condition"><option>Excellent</option><option selected>Good</option><option>Fair</option><option>Needs repair</option></select></label>
+      <label>Description<textarea id="resource-description" rows="3" placeholder="What should users know about this resource?"></textarea></label>
+      <p class="form-error" id="resource-error" role="alert"></p>
+      <div class="modal-actions"><button type="button" class="secondary-button" data-close="resource-modal">Cancel</button><button type="submit" class="primary-button">Save resource</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal"
+      
+  id="request-modal">
+    <form id="request-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">RESERVATION CENTER</p><h2>New resource request</h2></div><button type="button" class="close-button" data-close="request-modal" aria-label="Close">×</button></div>
+      <label>Resource<select id="request-resource" required></select></label>
+      <div class="form-row"><label>Your name<input id="requester" required maxlength="80" placeholder="Full name"></label><label>Department<input id="department" required maxlength="80" placeholder="e.g. Science"></label></div>
+      <div class="form-row"><label>Start date<input id="start-date" type="date" required></label><label>End date<input id="end-date" type="date" required></label></div>
+      <label>Quantity<input id="request-quantity" type="number" min="1" value="1" required></label>
+      <label>Purpose<textarea id="request-purpose" rows="3" placeholder="Briefly explain how the resource will be used"></textarea></label>
+      <p class="form-error" id="request-error" role="alert"></p>
+      <div class="modal-actions"><button type="button" class="secondary-button" data-close="request-modal">Cancel</button><button type="submit" class="primary-button">Submit request</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast"
+      
+  id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
